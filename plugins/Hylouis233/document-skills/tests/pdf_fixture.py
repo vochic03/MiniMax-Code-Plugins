@@ -1170,7 +1170,7 @@ check("literal applicant_name lookup is a proven false negative for a qualified 
 # ---- transform.md merge imports outline navigation ----------------------------
 appendix_writer = PdfWriter()
 appendix_writer.add_blank_page(width=200, height=300)
-appendix_writer.add_outline_item("Appendix bookmark", 0)
+appendix_writer.add_outline_item(title="Appendix bookmark", page_number=0)
 with open("appendix-outline.pdf", "wb") as f:
     appendix_writer.write(f)
 
@@ -1254,7 +1254,9 @@ stamp_src.setFillAlpha(0.35)
 stamp_src.drawString(160, 400, "DRAFT")
 stamp_src.save()
 
-stamp = R2("stamp.pdf").pages[0]
+# pypdf 7 requires a writer-owned page for rotation normalization.
+stamp_writer = PdfWriter()
+stamp = stamp_writer.add_page(R2("stamp.pdf").pages[0])
 stamp.transfer_rotation_to_content()
 stamp_text = (stamp.extract_text() or "").strip()
 reader = R2("form.pdf")
@@ -1882,7 +1884,8 @@ check("media-box fitting misses an offset crop region (negative control)",
 
 scaled_writer = PdfWriter()
 scaled_writer.append(open_pdf("mixed.pdf"))
-stamp_page = R2("stamp.pdf").pages[0]
+scaled_stamp_writer = PdfWriter()
+stamp_page = scaled_stamp_writer.add_page(R2("stamp.pdf").pages[0])
 stamp_page.transfer_rotation_to_content()
 stamp_box2 = stamp_page.cropbox
 sw2, sh2 = float(stamp_box2.width), float(stamp_box2.height)

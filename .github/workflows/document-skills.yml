@@ -30,6 +30,6 @@ jobs:
           cache-dependency-path: plugins/Hylouis233/document-skills/tests/requirements-fixtures.txt
       - run: npm ci
       - run: npm run validate
-      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer build-essential pkg-config libjpeg-dev zlib1g-dev libfreetype6-dev liblcms2-dev libtiff-dev libwebp-dev libopenjp2-7-dev
       - run: python -m pip install -r plugins/Hylouis233/document-skills/tests/requirements-fixtures.txt
       - run: node --test plugins/Hylouis233/document-skills/tests/fixtures.integration.mjs

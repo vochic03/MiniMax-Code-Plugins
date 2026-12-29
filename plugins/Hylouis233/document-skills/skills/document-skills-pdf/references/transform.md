@@ -101,7 +101,9 @@ def require(condition, message):
     if not condition:
         raise ValueError(message)
 
-stamp = open_pdf("watermark.pdf").pages[0]
+# Keep a writable copy of the stamp separate from the destination document.
+stamp_writer = PdfWriter()
+stamp = stamp_writer.add_page(open_pdf("watermark.pdf").pages[0])
 stamp.transfer_rotation_to_content()
 stamp_text = (stamp.extract_text() or "").strip()
 reader = open_pdf("input.pdf")

@@ -1,9 +1,11 @@
-lxml==6.0.2
+lxml==6.2.1
 openpyxl==3.1.5
 defusedxml==0.7.1
-Pillow==11.3.0
+# GHSA-rr9w-vmjp-9cg9. Pillow PR 10641 is merged after 13.0.0.
+# Return to a release wheel once its advisory coverage and image tests pass.
+Pillow @ https://github.com/python-pillow/Pillow/archive/f1d7ae17507a9131ee5f7599dd045a6ef4d40e08.tar.gz#sha256=df52016021bf423b62e56a09d5feb303d3ff429c320df4b2dbe7dff6bff25e05
 pymupdf==1.27.2.2
-pypdf==6.9.2
+pypdf==7.4.2
 python-docx==1.2.0
 python-pptx==1.0.2
 reportlab==4.4.10
